@@ -366,6 +366,11 @@
       border-top: 1px solid #f0f0f0;
       padding-top: 15px;
     }
+    
+    .faq-content ul {
+      margin-left: 20px;
+      margin-top: 10px;
+    }
 
     /* Подвал */
     .footer {
@@ -393,14 +398,12 @@
   </style>
 </head>
 <body>
-  
+
   <!-- Шапка с фото -->
-  
   <header class="hero">
-    <!-- ФОТО -->
+    <!-- ФОТО (загрузите файл photo.jpg в репозиторий) -->
     <img class="avatar" src="photo.jpg" alt="Лихачёва София Сергеевна" />
     
-    <!-- ТЕКСТОВЫЕ БЛОКИ -->
     <h1>Лихачёва София</h1>
     <div class="subname">Сергеевна</div>
     <div class="title">Врач-ревматолог</div>
@@ -411,7 +414,6 @@
     <div class="approach">Доказательная медицина и превентивный подход к здоровью</div>
     <p class="tagline">Здоровье суставов. Здоровье организма. Качество жизни.</p>
     
-    <!-- КНОПКА -->
     <div class="btn-group">
       <a href="https://t.me/likhachevasofia" class="btn btn-primary" target="_blank">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
@@ -539,6 +541,7 @@
     <section class="section fade-in" style="animation-delay: 0.4s;">
       <h2 class="section-title">Ответы на вопросы</h2>
 
+      <!-- Вопрос 1 -->
       <details class="faq-item">
         <summary>Когда нужно обращаться к ревматологу?</summary>
         <div class="faq-content">
@@ -546,6 +549,21 @@
         </div>
       </details>
 
+      <!-- Вопрос 2 (НОВЫЙ) -->
+      <details class="faq-item">
+        <summary>Что такое онлайн-консультация?</summary>
+        <div class="faq-content">
+          Онлайн-консультация не является медицинской услугой, является информационно-просветительской услугой.<br><br>
+          В формате онлайн-консультации я буду задавать вам те же вопросы, что и на очном приёме, чтобы вы поняли:
+          <ul>
+            <li>какое обследование необходимо пройти;</li>
+            <li>какая дальнейшая тактика лечения;</li>
+            <li>какие прогнозы и возможности коррекции вашего лечения.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Вопрос 3 -->
       <details class="faq-item">
         <summary>Можно ли обратиться, если уже есть результаты анализов?</summary>
         <div class="faq-content">
@@ -553,6 +571,7 @@
         </div>
       </details>
 
+      <!-- Вопрос 4 -->
       <details class="faq-item">
         <summary>Нужно ли сдавать анализы перед первой консультацией?</summary>
         <div class="faq-content">
@@ -560,17 +579,28 @@
         </div>
       </details>
 
+      <!-- Вопрос 5 -->
       <details class="faq-item">
         <summary>Можно ли получить консультацию онлайн?</summary>
         <div class="faq-content">
           Да, я провожу онлайн-консультации. Это удобный формат для обсуждения ситуации, анализа документов и получения второго мнения.
         </div>
       </details>
+
+      <!-- Вопрос 6 (НОВЫЙ - В КОНЦЕ) -->
+      <details class="faq-item">
+        <summary>Как я могу получить заключение после онлайн-консультации?</summary>
+        <div class="faq-content">
+          Онлайн-консультация не является медицинской консультацией, является информационно-просветительской услугой.<br><br>
+          Она не заменяет очный прием, и не выдается заключение с печатью.
+        </div>
+      </details>
+
     </section>
 
     <!-- Подвал -->
     <footer class="footer">
-      <p>ИП Лихачёва София Сергеевна</p>
+      <p>НПД Лихачёва София Сергеевна</p>
       <p>ИНН 773137698980</p>
       <p>E-mail: <a href="mailto:doctorsofia@inbox.ru">doctorsofia@inbox.ru</a></p>
       <p style="margin-top: 12px;">

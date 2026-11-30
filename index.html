@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лихачёва София — Врач-ревматолог</title>
+  <meta name="description" content="Онлайн-консультации врача-ревматолога. Здоровье суставов и организма." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color: #f8f5f0;
+      --dark-blue: #0f2b48;
+      --gold: #d4af37;
+      --gold-light: #f2e3c6;
+      --text-main: #2c3e50;
+      --text-muted: #6b7c8e;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 43, 72, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--dark-blue);
+      font-weight: 700;
+    }
+
+    /* Контейнер */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    /* Шапка */
+    .hero {
+      background: linear-gradient(135deg, var(--dark-blue), #1a3f66);
+      padding: 30px 20px 30px;
+      border-radius: 0 0 30px 30px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(15, 43, 72, 0.2);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    /* ФОТО */
+    .avatar {
+      width: 100%;
+      max-width: 300px;
+      height: 300px;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      margin: -10px auto -20px; 
+      border: none;
+      box-shadow: none;
+      -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      z-index: 1;
+      position: relative;
+    }
+
+    .hero h1 {
+      color: var(--white);
+      font-size: 28px;
+      margin-bottom: 0px;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ОТЧЕСТВО */
+    .subname {
+      color: var(--gold-light);
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ДОЛЖНОСТЬ */
+    .hero .title {
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ЧЛЕН АССОЦИАЦИИ */
+    .association {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* РАЗДЕЛИТЕЛЬНАЯ ЛИНИЯ */
+    .divider {
+      width: 85%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ГЛАВНЫЙ ПОДХОД */
+    .approach {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 12px;
+      padding: 0 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* СЛОГАН */
+    .tagline {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 24px;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Кнопка */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark-blue);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-primary:hover { background: #e6c55c; transform: translateY(-2px); }
+
+    /* Секции */
+    .section {
+      margin-top: 30px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin: 8px auto 0;
+    }
+
+    /* Блок соцсетей */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      padding: 16px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 16px;
+      background: var(--bg-color);
+      flex-shrink: 0;
+    }
+
+    .social-info {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .social-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--dark-blue);
+    }
+
+    .social-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Карточки цен */
+    .pricing-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .pricing-card:hover { transform: translateY(-3px); }
+
+    .pricing-card.popular { border: 2px solid var(--gold); }
+
+    .pricing-card.popular::before {
+      content: 'Оптимальный формат';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--dark-blue);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .price-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed #e0e0e0;
+    }
+
+    .price-title { font-size: 18px; font-weight: 700; color: var(--dark-blue); }
+    .price-value { font-size: 24px; font-weight: 700; color: var(--dark-blue); }
+
+    .price-features { list-style: none; font-size: 14px; }
+
+    .price-features li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+    }
+
+    .price-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    /* FAQ Аккордеон */
+    .faq-item {
+      background: var(--white);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 18px 20px;
+      font-weight: 600;
+      color: var(--dark-blue);
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 20px;
+      color: var(--gold);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+
+    .faq-content {
+      padding: 0 20px 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-top: 1px solid #f0f0f0;
+      padding-top: 15px;
+    }
+
+    /* Подвал */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .footer a { color: var(--text-muted); text-decoration: underline; margin: 0 4px; }
+
+    /* Анимация появления */
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Шапка с фото -->
+  <header class="hero">
+    <!-- ФОТО -->
+    <img class="avatar" src="https://i.postimg.cc/qBZt9mpj/photo-2026-11-24-14-36-21.jpg" alt="Лихачёва София Сергеевна" />
+    
+    <!-- ТЕКСТОВЫЕ БЛОКИ -->
+    <h1>Лихачёва София</h1>
+    <div class="subname">Сергеевна</div>
+    <div class="title">Врач-ревматолог</div>
+    <div class="association">Член Ассоциации ревматологов России</div>
+    
+    <div class="divider"></div>
+    
+    <div class="approach">Доказательная медицина и превентивный подход к здоровью</div>
+    <p class="tagline">Здоровье суставов. Здоровье организма. Качество жизни.</p>
+    
+    <!-- КНОПКА -->
+    <div class="btn-group">
+      <a href="https://t.me/likhachevasofia" class="btn btn-primary" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        Мой Telegram-канал
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Блок соцсетей и связи -->
+    <section class="section fade-in" style="animation-delay: 0.1s;">
+      <h2 class="section-title">Мои соцсети и связь</h2>
+      <div class="social-grid">
+        
+        <!-- Telegram для связи -->
+        <a href="https://t.me/Doct_Sofia" class="social-card" target="_blank">
+          <div class="social-icon" style="color: #2AABEE;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </div>
+          <div class="social-info">
+            <span class="social-name">Написать в Telegram</span>
+            <span class="social-desc">Личная связь со мной</span>
+          </div>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/79175330745" class="social-card" target="_blank">
+          <div class="social-icon" style="color: #25D366;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="social-info">
+            <span class="social-name">Написать в WhatsApp</span>
+            <span class="social-desc">Быстрый чат</span>
+          </div>
+        </a>
+
+        <!-- Запрещенная соц сеть -->
+        <a href="https://www.instagram.com/dr.likhachevaa" class="social-card" target="_blank">
+          <div class="social-icon" style="color: #E1306C;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </div>
+          <div class="social-info">
+            <span class="social-name">Запрещенная соц. сеть</span>
+            <span class="social-desc">Мой профиль dr.likhachevaa</span>
+          </div>
+        </a>
+
+        <!-- MAX -->
+        <a href="https://max.ru/u/f9LHodD0cOI1oxpa76M-GxM8DSpoLGsdisnXiSRTrcG9sSJgbVEKW6Jem-4" class="social-card" target="_blank">
+          <div class="social-icon" style="color: #0077FF;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg>
+          </div>
+          <div class="social-info">
+            <span class="social-name">Мессенджер MAX</span>
+            <span class="social-desc">Написать мне в MAX</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section class="section fade-in" style="animation-delay: 0.2s;">
+      <h2 class="section-title">Обо мне</h2>
+      <p style="font-size: 15px; text-align: center; color: var(--text-muted); margin-bottom: 20px;">
+        Я, София Сергеевна Лихачёва, врач-ревматолог. Помогаю пациентам разобраться в причинах боли в суставах и мышцах, оценить симптомы, пройти необходимую диагностику и подобрать эффективную тактику лечения.
+      </p>
+      <p style="font-size: 15px; text-align: center; color: var(--text-muted);">
+        В своей работе опираюсь на современные научные рекомендации, уделяю внимание комплексной оценке состояния и факторам образа жизни.
+      </p>
+    </section>
+
+    <!-- Консультации -->
+    <section class="section fade-in" style="animation-delay: 0.3s;">
+      <h2 class="section-title">Консультации</h2>
+      <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+        Онлайн-консультация — информационная услуга, подходит для обсуждения вашей ситуации и получения второго мнения.
+      </p>
+
+      <!-- Карточка 1 -->
+      <div class="pricing-card">
+        <div class="price-header">
+          <span class="price-title">01. Разовая встреча</span>
+          <span class="price-value">3 000 ₽</span>
+        </div>
+        <ul class="price-features">
+          <li>30–40 минут</li>
+          <li>Обсуждение жалоб и истории заболевания</li>
+          <li>Анализ имеющихся обследований</li>
+          <li>Ответы на вопросы</li>
+        </ul>
+      </div>
+
+      <!-- Карточка 2 -->
+      <div class="pricing-card popular">
+        <div class="price-header">
+          <span class="price-title">02. Диагностика и тактика</span>
+          <span class="price-value">5 000 ₽</span>
+        </div>
+        <ul class="price-features">
+          <li>Первичная онлайн-консультация</li>
+          <li>Сдача рекомендуемых анализов</li>
+          <li>Повторная онлайн-консультация (разбор результатов)</li>
+          <li>Две онлайн-консультации</li>
+        </ul>
+      </div>
+
+      <!-- Карточка 3 -->
+      <div class="pricing-card">
+        <div class="price-header">
+          <span class="price-title">03. Сопровождение 30 дней</span>
+          <span class="price-value">8 000 ₽</span>
+        </div>
+        <ul class="price-features">
+          <li>Первичная консультация</li>
+          <li>План обследования</li>
+          <li>Повторная консультация по результатам</li>
+          <li>Сопровождение в течение 30 дней</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section fade-in" style="animation-delay: 0.4s;">
+      <h2 class="section-title">Ответы на вопросы</h2>
+
+      <details class="faq-item">
+        <summary>Когда нужно обращаться к ревматологу?</summary>
+        <div class="faq-content">
+          Если вас беспокоит боль в суставах, скованность по утрам, припухлость, ограничение подвижности или изменения в анализах — стоит обратиться за консультацией.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Можно ли обратиться, если уже есть результаты анализов?</summary>
+        <div class="faq-content">
+          Да. Вы можете заранее отправить мне на электронную почту <b>doctorsofia@inbox.ru</b> результаты анализов, заключения специалистов и имеющиеся обследования (МРТ, рентген). Это позволит мне предварительно ознакомиться с материалами.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Нужно ли сдавать анализы перед первой консультацией?</summary>
+        <div class="faq-content">
+          Нет, сдавать анализы заранее не обязательно. Мы обсудим вашу ситуацию, и я порекомендую необходимый перечень обследований исходя из ваших жалоб.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Можно ли получить консультацию онлайн?</summary>
+        <div class="faq-content">
+          Да, я провожу онлайн-консультации. Это удобный формат для обсуждения ситуации, анализа документов и получения второго мнения.
+        </div>
+      </details>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+      <p>ИП Лихачёва София Сергеевна</p>
+      <p>ИНН 773137698980</p>
+      <p>E-mail: <a href="mailto:doctorsofia@inbox.ru">doctorsofia@inbox.ru</a></p>
+      <p style="margin-top: 12px;">
+        <a href="#">Политика конфиденциальности</a> | 
+        <a href="#">Договор оферты</a> | 
+        <a href="#">Согласие на обработку данных</a>
+      </p>
+      <p style="margin-top: 12px; opacity: 0.6;">© 2024. Все права защищены</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

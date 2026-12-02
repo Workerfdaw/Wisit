@@ -48,7 +48,7 @@
     /* Шапка */
     .hero {
       background: linear-gradient(135deg, var(--dark-blue), #1a3f66);
-      padding: 0 20px 30px; /* Убрал верхний отступ для фото */
+      padding: 0 20px 30px; /* Верхний отступ 0, чтобы фото прилегало к краю */
       border-radius: 0 0 30px 30px;
       text-align: center;
       color: var(--white);
@@ -66,20 +66,21 @@
       border-radius: 50%;
     }
 
-    /* КРАСИВОЕ ФОТО (как в Taplink - крупное, без рамок, плавный низ) */
+    /* КРАСИВОЕ ФОТО (плавное растворение со всех сторон) */
     .avatar {
-      width: calc(100% + 40px); /* Растягиваем на всю ширину шапки */
-      max-width: none;
-      height: auto;
-      max-height: 380px;
+      width: 100%;
+      max-width: 360px; /* Оптимальный размер */
+      height: 360px;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 15%;
       display: block;
-      margin: 0 -20px -20px; /* Сдвигаем края и низ */
+      margin: -10px auto -30px; /* Центрируем и немного притягиваем текст */
+      border: none;
+      box-shadow: none;
       
-      /* Очень плавное растворение снизу */
-      -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+      /* Магия: растворяем края во все стороны */
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, black 50%, transparent 95%);
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, black 50%, transparent 95%);
       
       z-index: 1;
       position: relative;
@@ -386,7 +387,7 @@
 
     .footer a { color: var(--text-muted); text-decoration: underline; margin: 0 4px; cursor: pointer;}
 
-    /* МОДАЛЬНЫЕ ОКНА (Политика, Оферта, Согласие) */
+    /* МОДАЛЬНЫЕ ОКНА */
     .modal-overlay {
       display: none;
       position: fixed;

@@ -48,7 +48,7 @@
     /* Шапка */
     .hero {
       background: linear-gradient(135deg, var(--dark-blue), #1a3f66);
-      padding: 0 20px 30px; /* Верхний отступ 0, чтобы фото прилегало к краю */
+      padding: 0 0 30px;
       border-radius: 0 0 30px 30px;
       text-align: center;
       color: var(--white);
@@ -66,24 +66,24 @@
       border-radius: 50%;
     }
 
-    /* КРАСИВОЕ ФОТО (плавное растворение со всех сторон) */
+    /* КРАСИВОЕ ФОТО (во всю ширину, плавный низ) */
     .avatar {
       width: 100%;
-      max-width: 360px; /* Оптимальный размер */
-      height: 360px;
+      height: 420px;
       object-fit: cover;
       object-position: center 15%;
       display: block;
-      margin: -10px auto -30px; /* Центрируем и немного притягиваем текст */
-      border: none;
-      box-shadow: none;
-      
-      /* Магия: растворяем края во все стороны */
-      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, black 50%, transparent 95%);
-      mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, black 50%, transparent 95%);
-      
+      margin: 0 0 -30px;
+      -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
       z-index: 1;
       position: relative;
+    }
+
+    .hero-content {
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
     }
 
     .hero h1 {
@@ -91,8 +91,6 @@
       font-size: 28px;
       margin-bottom: 0px;
       letter-spacing: 0.5px;
-      position: relative;
-      z-index: 2;
     }
 
     /* ОТЧЕСТВО */
@@ -103,8 +101,6 @@
       font-weight: 600;
       margin-bottom: 12px;
       letter-spacing: 0.5px;
-      position: relative;
-      z-index: 2;
     }
 
     /* ДОЛЖНОСТЬ */
@@ -115,8 +111,6 @@
       margin-bottom: 8px;
       text-transform: uppercase;
       letter-spacing: 1px;
-      position: relative;
-      z-index: 2;
     }
 
     /* ЧЛЕН АССОЦИАЦИИ */
@@ -124,8 +118,6 @@
       font-size: 13px;
       color: rgba(255, 255, 255, 0.8);
       margin-bottom: 20px;
-      position: relative;
-      z-index: 2;
     }
 
     /* РАЗДЕЛИТЕЛЬНАЯ ЛИНИЯ */
@@ -134,8 +126,6 @@
       height: 1px;
       background: rgba(255, 255, 255, 0.2);
       margin: 0 auto 20px;
-      position: relative;
-      z-index: 2;
     }
 
     /* ГЛАВНЫЙ ПОДХОД */
@@ -146,8 +136,6 @@
       line-height: 1.4;
       margin-bottom: 12px;
       padding: 0 10px;
-      position: relative;
-      z-index: 2;
     }
 
     /* СЛОГАН */
@@ -158,8 +146,6 @@
       max-width: 320px;
       margin-left: auto;
       margin-right: auto;
-      position: relative;
-      z-index: 2;
     }
 
     /* Кнопка */
@@ -167,8 +153,6 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      position: relative;
-      z-index: 2;
     }
 
     .btn {
@@ -196,9 +180,7 @@
     .btn-primary:hover { background: #e6c55c; transform: translateY(-2px); }
 
     /* Секции */
-    .section {
-      margin-top: 30px;
-    }
+    .section { margin-top: 30px; }
 
     .section-title {
       font-size: 22px;
@@ -259,16 +241,8 @@
       text-align: left;
     }
 
-    .social-name {
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--dark-blue);
-    }
-
-    .social-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .social-name { font-weight: 700; font-size: 15px; color: var(--dark-blue); }
+    .social-desc { font-size: 12px; color: var(--text-muted); }
 
     /* Карточки цен */
     .pricing-card {
@@ -283,7 +257,6 @@
     }
 
     .pricing-card:hover { transform: translateY(-3px); }
-
     .pricing-card.popular { border: 2px solid var(--gold); }
 
     .pricing-card.popular::before {
@@ -314,14 +287,12 @@
     .price-value { font-size: 24px; font-weight: 700; color: var(--dark-blue); }
 
     .price-features { list-style: none; font-size: 14px; }
-
     .price-features li {
       position: relative;
       padding-left: 24px;
       margin-bottom: 10px;
       color: var(--text-muted);
     }
-
     .price-features li::before {
       content: '✓';
       position: absolute;
@@ -350,16 +321,13 @@
       justify-content: space-between;
       align-items: center;
     }
-
     .faq-item summary::-webkit-details-marker { display: none; }
-
     .faq-item summary::after {
       content: '+';
       font-size: 20px;
       color: var(--gold);
       transition: transform 0.3s ease;
     }
-
     .faq-item[open] summary::after { transform: rotate(45deg); }
 
     .faq-content {
@@ -369,11 +337,7 @@
       border-top: 1px solid #f0f0f0;
       padding-top: 15px;
     }
-    
-    .faq-content ul {
-      margin-left: 20px;
-      margin-top: 10px;
-    }
+    .faq-content ul { margin-left: 20px; margin-top: 10px; }
 
     /* Подвал */
     .footer {
@@ -384,8 +348,8 @@
       padding-top: 20px;
       border-top: 1px solid #e0e0e0;
     }
-
     .footer a { color: var(--text-muted); text-decoration: underline; margin: 0 4px; cursor: pointer;}
+    .footer a:hover { color: var(--dark-blue); }
 
     /* МОДАЛЬНЫЕ ОКНА */
     .modal-overlay {
@@ -414,25 +378,10 @@
       color: var(--text-main);
     }
 
-    .modal-content h2 {
-      font-size: 20px;
-      margin-bottom: 15px;
-      padding-right: 20px;
-    }
-
-    .modal-content h3 {
-      font-size: 16px;
-      margin-top: 15px;
-      margin-bottom: 8px;
-    }
-
-    .modal-content p, .modal-content ul {
-      margin-bottom: 10px;
-    }
-
-    .modal-content ul {
-      padding-left: 20px;
-    }
+    .modal-content h2 { font-size: 20px; margin-bottom: 15px; padding-right: 20px; }
+    .modal-content h3 { font-size: 16px; margin-top: 15px; margin-bottom: 8px; }
+    .modal-content p, .modal-content ul { margin-bottom: 10px; }
+    .modal-content ul { padding-left: 20px; }
 
     .close-btn {
       position: absolute;
@@ -447,15 +396,8 @@
     }
 
     /* Анимация появления */
-    .fade-in {
-      animation: fadeIn 0.8s ease forwards;
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    @keyframes fadeIn {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .fade-in { animation: fadeIn 0.8s ease forwards; opacity: 0; transform: translateY(10px); }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
 
   </style>
 </head>
@@ -463,24 +405,25 @@
 
   <!-- Шапка с фото -->
   <header class="hero">
-    <!-- ФОТО (убедитесь, что файл photo.jpg загружен в репозиторий) -->
     <img class="avatar" src="photo.jpg" alt="Лихачёва София Сергеевна" />
     
-    <h1>Лихачёва София</h1>
-    <div class="subname">Сергеевна</div>
-    <div class="title">Врач-ревматолог</div>
-    <div class="association">Член Ассоциации ревматологов России</div>
-    
-    <div class="divider"></div>
-    
-    <div class="approach">Доказательная медицина и превентивный подход к здоровью</div>
-    <p class="tagline">Здоровье суставов. Здоровье организма. Качество жизни.</p>
-    
-    <div class="btn-group">
-      <a href="https://t.me/likhachevasofia" class="btn btn-primary" target="_blank">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-        Мой Telegram-канал
-      </a>
+    <div class="hero-content">
+      <h1>Лихачёва София</h1>
+      <div class="subname">Сергеевна</div>
+      <div class="title">Врач-ревматолог</div>
+      <div class="association">Член Ассоциации ревматологов России</div>
+      
+      <div class="divider"></div>
+      
+      <div class="approach">Доказательная медицина и превентивный подход к здоровью</div>
+      <p class="tagline">Здоровье суставов. Здоровье организма. Качество жизни.</p>
+      
+      <div class="btn-group">
+        <a href="https://t.me/likhachevasofia" class="btn btn-primary" target="_blank">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          Мой Telegram-канал
+        </a>
+      </div>
     </div>
   </header>
 
@@ -491,7 +434,6 @@
       <h2 class="section-title">Мои соцсети и связь</h2>
       <div class="social-grid">
         
-        <!-- Telegram для связи -->
         <a href="https://t.me/Doct_Sofia" class="social-card" target="_blank">
           <div class="social-icon" style="color: #2AABEE;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
@@ -502,7 +444,6 @@
           </div>
         </a>
 
-        <!-- WhatsApp -->
         <a href="https://wa.me/79175330745" class="social-card" target="_blank">
           <div class="social-icon" style="color: #25D366;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -513,7 +454,6 @@
           </div>
         </a>
 
-        <!-- Запрещенная соц сеть -->
         <a href="https://www.instagram.com/dr.likhachevaa" class="social-card" target="_blank">
           <div class="social-icon" style="color: #E1306C;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -524,7 +464,6 @@
           </div>
         </a>
 
-        <!-- MAX -->
         <a href="https://max.ru/u/f9LHodD0cOI1oxpa76M-GxM8DSpoLGsdisnXiSRTrcG9sSJgbVEKW6Jem-4" class="social-card" target="_blank">
           <div class="social-icon" style="color: #0077FF;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 10h.01M12 10h.01M16 10h.01"></path></svg>
@@ -556,7 +495,6 @@
         Онлайн-консультация — информационная услуга, подходит для обсуждения вашей ситуации и получения второго мнения.
       </p>
 
-      <!-- Карточка 1 -->
       <div class="pricing-card">
         <div class="price-header">
           <span class="price-title">01. Разовая встреча</span>
@@ -570,7 +508,6 @@
         </ul>
       </div>
 
-      <!-- Карточка 2 -->
       <div class="pricing-card popular">
         <div class="price-header">
           <span class="price-title">02. Диагностика и тактика</span>
@@ -584,7 +521,6 @@
         </ul>
       </div>
 
-      <!-- Карточка 3 -->
       <div class="pricing-card">
         <div class="price-header">
           <span class="price-title">03. Сопровождение 30 дней</span>
@@ -660,8 +596,8 @@
       <p>E-mail: <a href="mailto:doctorsofia@inbox.ru">doctorsofia@inbox.ru</a></p>
       <p style="margin-top: 12px; line-height: 2;">
         <a onclick="document.getElementById('privacy-modal').style.display='flex'">Политика конфиденциальности</a> | 
-        <a onclick="document.getElementById('offer-modal').style.display='flex'">Договор оферты</a> | 
-        <a onclick="document.getElementById('consent-modal').style.display='flex'">Согласие на обработку данных</a>
+        <a onclick="document.getElementById('consent-modal').style.display='flex'">Согласие на обработку</a> | 
+        <a onclick="document.getElementById('info-modal').style.display='flex'">Условия взаимодействия</a>
       </p>
       <p style="margin-top: 12px; opacity: 0.6;">© 2024. Все права защищены</p>
     </footer>
@@ -730,66 +666,77 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО 2: ОФЕРТА -->
-  <div id="offer-modal" class="modal-overlay">
-    <div class="modal-content">
-      <button class="close-btn" onclick="document.getElementById('offer-modal').style.display='none'">&times;</button>
-      <h2>Договор публичной оферты</h2>
-      <p><b>Лихачёва София Сергеевна</b>, применяющая специальный налоговый режим «Налог на профессиональный доход» (ИНН 500916532399), предлагает любому дееспособному лицу заключить настоящий договор на оказание информационно-консультационных услуг на условиях, изложенных ниже.</p>
-      
-      <h3>1. Предмет договора</h3>
-      <p>1.1. Исполнитель обязуется оказать Заказчику информационно-консультационные услуги в формате онлайн-консультации (далее — Услуги), а Заказчик обязуется оплатить эти Услуги.<br>
-      1.2. Услуги носят информационно-просветительский характер. Услуги не являются медицинскими услугами, не заменяют очный приём врача и не подразумевают выдачу медицинских заключений или рецептов.</p>
-
-      <h3>2. Порядок оказания услуг</h3>
-      <p>2.1. Заказчик оставляет заявку через мессенджеры (Telegram, WhatsApp) или электронную почту.<br>
-      2.2. Стороны согласовывают дату и время проведения онлайн-консультации.<br>
-      2.3. Услуга считается оказанной в полном объёме после завершения согласованной онлайн-встречи (или предоставления письменного ответа, если это оговорено сторонами).</p>
-
-      <h3>3. Стоимость и порядок оплаты</h3>
-      <p>3.1. Стоимость Услуг указана на Сайте.<br>
-      3.2. Оплата производится в размере 100% предоплаты до начала оказания Услуг.<br>
-      3.3. Оплата осуществляется удобным для Заказчика способом по реквизитам, предоставленным Исполнителем.</p>
-
-      <h3>4. Возврат средств</h3>
-      <p>4.1. Заказчик вправе отказаться от Услуг до их начала, уведомив Исполнителя. В этом случае возвращается 100% предоплаты.<br>
-      4.2. В случае неявки Заказчика на онлайн-консультацию без предупреждения (менее чем за 24 часа), средства не возвращаются.</p>
-
-      <h3>5. Ответственность сторон</h3>
-      <p>5.1. Исполнитель не несёт ответственности за возможный вред здоровью, возникший в результате самостоятельного применения Заказчиком информации, полученной в ходе консультации.<br>
-      5.2. Все решения относительно своего здоровья Заказчик принимает самостоятельно.</p>
-
-      <h3>6. Заключительные положения</h3>
-      <p>6.1. Оплата Услуг означает полное согласие Заказчика с условиями настоящей Оферты.<br>
-      6.2. Исполнитель вправе вносить изменения в настоящую Оферту.</p>
-    </div>
-  </div>
-
-  <!-- МОДАЛЬНОЕ ОКНО 3: СОГЛАСИЕ НА ОБРАБОТКУ -->
+  <!-- МОДАЛЬНОЕ ОКНО 2: СОГЛАСИЕ НА ОБРАБОТКУ -->
   <div id="consent-modal" class="modal-overlay">
     <div class="modal-content">
       <button class="close-btn" onclick="document.getElementById('consent-modal').style.display='none'">&times;</button>
       <h2>Согласие на обработку персональных данных</h2>
-      <p>Я, субъект персональных данных, действуя свободно, своей волей и в своем интересе, даю согласие <b>Лихачёвой Софии Сергеевне</b> (ИНН 500916532399) на обработку моих персональных данных.</p>
+      <h3>Оператор</h3>
+      <p>Лихачёва София Сергеевна, ИНН 500916532399, адрес: Россия, г. Москва, Варшавское шоссе, д. 138.</p>
+      <p>Я, субъект персональных данных, добровольно предоставляю Лихачёвой Софии Сергеевне согласие на обработку моих персональных данных.</p>
       
-      <h3>1. Перечень данных</h3>
-      <p>Согласие дается на обработку следующих персональных данных:</p>
+      <h3>1. Перечень персональных данных</h3>
+      <p>Согласие распространяется на следующие данные:</p>
       <ul>
-        <li>Фамилия, Имя, Отчество;</li>
-        <li>Номер телефона;</li>
-        <li>Адрес электронной почты;</li>
-        <li>Имя пользователя в мессенджерах;</li>
-        <li>Содержание сообщений и обращений.</li>
+        <li>фамилия, имя, отчество;</li>
+        <li>номер телефона;</li>
+        <li>адрес электронной почты;</li>
+        <li>имя пользователя в мессенджерах;</li>
+        <li>содержание обращений и сообщений;</li>
+        <li>иные сведения, которые я добровольно предоставляю при обращении.</li>
       </ul>
 
       <h3>2. Цели обработки</h3>
-      <p>Персональные данные обрабатываются в целях: обратной связи, согласования времени консультации, предоставления информационных услуг, а также ведения налогового учета в соответствии с законодательством о НПД.</p>
+      <ul>
+        <li>обработка обращений;</li>
+        <li>обратная связь;</li>
+        <li>согласование времени взаимодействия;</li>
+        <li>организация записи;</li>
+        <li>исполнение договорных обязательств;</li>
+        <li>рассмотрение запросов и обращений.</li>
+      </ul>
 
-      <h3>3. Действия с данными</h3>
-      <p>Согласие распространяется на сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, блокирование, удаление и уничтожение персональных данных.</p>
+      <h3>3. Действия с персональными данными</h3>
+      <p>Я даю согласие на сбор, запись, систематизацию, накопление, хранение, уточнение, использование, блокирование и уничтожение персональных данных.</p>
 
-      <h3>4. Срок действия и отзыв</h3>
-      <p>Согласие действует бессрочно. Оно может быть отозвано в любой момент путем направления письменного уведомления на электронную почту <b>doctorsofia@inbox.ru</b>.</p>
+      <h3>4. Способы обработки</h3>
+      <p>Обработка может осуществляться с использованием средств автоматизации и без их использования.</p>
+
+      <h3>5. Срок действия согласия</h3>
+      <p>Согласие действует до достижения целей обработки либо до его отзыва, если иное основание обработки не предусмотрено законодательством.</p>
+
+      <h3>6. Отзыв согласия</h3>
+      <p>Согласие может быть отозвано путём направления письменного обращения на электронную почту: doctorsofia@inbox.ru. Отзыв согласия не исключает обработку данных при наличии иных предусмотренных законом оснований.</p>
+
+      <h3>7. Подтверждение</h3>
+      <p>Я подтверждаю, что ознакомлен(а) с Политикой конфиденциальности и понимаю цели и условия обработки моих персональных данных.</p>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО 3: ИНФОРМАЦИЯ ОБ УСЛОВИЯХ -->
+  <div id="info-modal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-btn" onclick="document.getElementById('info-modal').style.display='none'">&times;</button>
+      <h2>Информация об условиях взаимодействия</h2>
+      <p><b>Исполнитель / контактное лицо:</b> Лихачёва София Сергеевна<br>ИНН: 500916532399<br>Статус: плательщик НПД<br>E-mail: doctorsofia@inbox.ru</p>
+
+      <h3>Связь</h3>
+      <p>Для получения информации о форматах взаимодействия, стоимости и организационных условиях можно обратиться по контактам, размещённым на сайте. Для обращений доступны: Telegram, WhatsApp, MAX, телефон.</p>
+
+      <h3>Время ответа</h3>
+      <p>Сообщения обрабатываются в рабочее время с 9:00 до 18:00.</p>
+
+      <h3>Организационные условия</h3>
+      <p>Стоимость и доступные форматы взаимодействия сообщаются пользователю до согласования заказа. Оплата производится на основании выставленного счёта.</p>
+
+      <h3>Перенос и отмена</h3>
+      <p>При согласовании платной услуги условия переноса, отмены и возврата денежных средств определяются применимым законодательством и условиями соответствующего договора.</p>
+
+      <h3>Сопровождение</h3>
+      <p>Если согласована программа сопровождения сроком 30 дней, вопросы принимаются в течение согласованного периода. Ответы предоставляются в рабочее время с 9:00 до 18:00.</p>
+
+      <h3>Правовой статус документа</h3>
+      <p>Настоящий документ носит информационный характер и не является публичной офертой на оказание медицинских услуг. Он не заменяет договор, который должен соответствовать фактической и законной модели оказания услуг.</p>
     </div>
   </div>
 
